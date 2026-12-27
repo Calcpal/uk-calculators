@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free UK calculators</title>
+<meta name="claude:search" content="A try-it page for four free UK calculators that anyone can add to a website: take-home pay, VAT, stamp duty and selling fees. Pick a calculator, change its colour, switch to dark, then copy the embed code. Deep teal header with a live calculator widget beside the options.">
+<meta name="description" content="Free UK take-home pay, VAT, stamp duty and selling fees calculators for any website. Pick one, choose your colour and copy two lines of code.">
+<style>
+:root { color-scheme: light; --teal: #0f766e; --deep: #134e4a; --ink: #1f2933; --muted: #586470; --line: #ccd5db; --mint: #e7f5f3; --amber: #f59e0b; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 16px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; overflow-x: clip; }
+.band { padding: clamp(28px, 4vw, 56px) max(5vw, 16px); }
+.in { max-width: 1120px; margin: auto; }
+header.band { background: var(--deep); color: #fff; padding-bottom: 150px; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.05; letter-spacing: -.025em; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.015em; margin: 0 0 12px; }
+header p { font-size: 1.1rem; margin: 0; max-width: 44em; color: #d9efec; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.tool { margin-top: -120px; display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 900px) { .tool { grid-template-columns: 300px minmax(0, 1fr); } }
+.options { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 18px; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+legend { font-weight: 700; padding: 0; margin-bottom: 8px; }
+.pick { position: relative; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; }
+.pick input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+.pick input:focus-visible + span, button:focus-visible, a:focus-visible, .line input:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.line { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.line input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--teal); }
+.line input[type=color] { width: 52px; height: 44px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+#stage { border-radius: 14px; }
+#stage > * { max-width: none; }
+.code { background: var(--mint); }
+.code .in { display: grid; gap: 12px; }
+pre { margin: 0; background: #fff; border: 1px solid #b5e0da; border-radius: 10px; padding: 16px; overflow-x: auto; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+button { justify-self: start; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: var(--teal); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.facts { display: grid; gap: 28px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); }
+.facts h2 { font-size: 1.15rem; margin-bottom: 6px; }
+footer { background: var(--deep); color: #d9efec; }
+footer p { margin: 0; }
+footer a { color: #fff; }
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <h1>Free UK calculators for your website</h1>
+  <p>Pick a calculator, match it to your colours and copy the code. It's free, with no sign-up.</p>
+</div></header>
+
+<main>
+<div class="band" style="padding-top:0"><div class="in tool">
+  <form class="options" id="options">
+    <fieldset id="picks"><legend>Calculator</legend></fieldset>
+    <fieldset><legend>Look</legend>
+      <label class="line"><input type="color" id="accent" value="#0f766e"> Main colour</label>
+      <label class="line"><input type="checkbox" id="dark"> Dark version</label>
+      <label class="line"><input type="checkbox" id="credit" checked> Show the CalcPal credit</label>
+    </fieldset>
+  </form>
+  <div id="stage"></div>
+</div></div>
+
+<section class="band code"><div class="in">
+  <h2>Your code</h2>
+  <p>Paste this into the HTML of your page, where you want the calculator to appear.</p>
+  <pre><code id="code"></code></pre>
+  <button type="button" id="copy">Copy code</button>
+</div></section>
+
+<section class="band"><div class="in facts">
+  <div><h2>Private</h2><p>The sums run in your visitor's browser. The calculators set no cookies and send nothing anywhere.</p></div>
+  <div><h2>Light</h2><p>The largest single calculator is about 15 KB, and it doesn't need any other library.</p></div>
+  <div><h2>Dated</h2><p>Calculators with rates that change show when they were checked, and say so once they may be out of date.</p></div>
+  <div><h2>Yours to change</h2><p>The code is open source under the MIT licence, so you can edit it and use it on business sites too.</p></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in"><p>Made by <a href="https://calcpal.co.uk">CalcPal</a>. Results are estimates, not financial or tax advice. <a href="https://github.com/Calcpal/uk-calculators">Code and instructions on GitHub</a></p></div></footer>
+
+<script src="dist/calcpal-all.js"></script>
+<script>
+{
+  const calculators = [['take-home-pay', 'Take-home pay'], ['vat', 'VAT'], ['stamp-duty', 'Stamp duty'], ['selling-fees', 'Selling fees']];
+  const cdn = 'https://cdn.jsdelivr.net/gh/Calcpal/uk-calculators@1/dist/';
+  const $ = (id) => document.getElementById(id);
+  $('picks').insertAdjacentHTML('beforeend', calculators.map(([id, name], i) =>
+    `<label class="pick"><input type="radio" name="calc" id="pick-${id}" value="${id}"${i ? '' : ' checked'}><span>${name}</span></label>`).join(''));
+
+  /** Black or white, whichever reads better on the chosen colour. */
+  const textOn = (hex) => {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#000000' : '#ffffff';
+  };
+
+  let colourPicked = false;
+  const draw = () => {
+    const id = document.querySelector('[name=calc]:checked').value;
+    const tag = `calcpal-${id}`;
+    const attributes = [];
+    if ($('dark').checked) attributes.push('theme="dark"');
+    if (!$('credit').checked) attributes.push('credit="off"');
+    if (colourPicked) attributes.push(`style="--calcpal-accent:${$('accent').value};--calcpal-on-accent:${textOn($('accent').value)}"`);
+    const element = `<${[tag, ...attributes].join(' ')}></${tag}>`;
+    $('stage').innerHTML = element;
+    $('code').textContent = `<script src="${cdn}${tag}.js" defer></` + `script>\n${element}`;
+  };
+  $('accent').addEventListener('input', () => { colourPicked = true; });
+  $('options').addEventListener('input', draw);
+  $('options').addEventListener('submit', (e) => e.preventDefault());
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; }
+    catch { getSelection().selectAllChildren($('code')); $('copy').textContent = 'Selected, now press copy'; }
+    setTimeout(() => { $('copy').textContent = 'Copy code'; }, 2000);
+  });
+  draw();
+}
+</script>
+</body>
+</html>

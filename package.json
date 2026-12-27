@@ -1,0 +1,17 @@
+{
+  "name": "uk-calculators",
+  "version": "1.0.0",
+  "description": "Free UK calculators for any website: take-home pay, VAT, stamp duty and selling fees. One script, no dependencies.",
+  "license": "MIT",
+  "author": "CalcPal (https://calcpal.co.uk)",
+  "homepage": "https://github.com/Calcpal/uk-calculators#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/Calcpal/uk-calculators.git" },
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/maths.js", "./rates": "./src/rates.js" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
