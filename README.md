@@ -16,7 +16,7 @@ Four calculators you can add to your own site with two lines of HTML. They are f
 Paste this where you want the calculator to appear:
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/Calcpal/uk-calculators@1/dist/calcpal-vat.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/Calcpal/uk-calculators@main/dist/calcpal-vat.js" defer></script>
 <calcpal-vat></calcpal-vat>
 ```
 
@@ -28,7 +28,7 @@ The site builder you use needs to allow custom HTML with scripts. In WordPress t
 
 ### Which way stays up to date?
 
-- **The link above** follows version 1, so new rates reach your page within about a week of being published here.
+- **The link above** always serves the latest version, so new rates reach your page within a day or so of being published here.
 - **A file you host yourself** stays as it is until you replace it.
 
 Each calculator with rates that change shows the date they were checked. After the tax year ends (or six months, for selling fees) it tells visitors that the figures may be out of date.

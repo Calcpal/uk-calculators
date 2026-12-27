@@ -83,7 +83,7 @@ footer a { color: #fff; }
 <script>
 {
   const calculators = [['take-home-pay', 'Take-home pay'], ['vat', 'VAT'], ['stamp-duty', 'Stamp duty'], ['selling-fees', 'Selling fees']];
-  const cdn = 'https://cdn.jsdelivr.net/gh/Calcpal/uk-calculators@1/dist/';
+  const cdn = 'https://cdn.jsdelivr.net/gh/Calcpal/uk-calculators@main/dist/';
   const $ = (id) => document.getElementById(id);
   $('picks').insertAdjacentHTML('beforeend', calculators.map(([id, name], i) =>
     `<label class="pick"><input type="radio" name="calc" id="pick-${id}" value="${id}"${i ? '' : ' checked'}><span>${name}</span></label>`).join(''));
